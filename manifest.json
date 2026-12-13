@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "SCENE — 나의 명장면",
+  "version": "0.6.10",
+  "description": "제타의 대사와 지문을 골라 장면 카드로 보관하는 비공식 사이드 패널",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "contextMenus",
+    "activeTab",
+    "scripting",
+    "clipboardWrite",
+    "unlimitedStorage",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "https://zeta-ai.io/*",
+    "https://www.zeta-ai.io/*",
+    "https://image.zeta-ai.io/*"
+  ],
+  "optional_host_permissions": ["https://frame.pingpong.ai/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "SCENE 열기"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  }
+}
