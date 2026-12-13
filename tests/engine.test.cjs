@@ -1,4 +1,4 @@
-const assert=require('node:assert/strict');const E=require('../engine.js');
+const assert=require('node:assert/strict');const E=require('../src/core/engine.js');
 assert.equal(E.quote('처음부터 너였어.','paired'),'“처음부터 너였어.”');
 assert.equal(E.quote('“처음부터 너였어.”','paired'),'“처음부터 너였어.”');
 assert.equal(E.quote('그는 웃었다.','original'),'그는 웃었다.');

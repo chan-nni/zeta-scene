@@ -20,12 +20,12 @@
   ],
   "optional_host_permissions": ["https://frame.pingpong.ai/*"],
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "src/background/background.js"
   },
   "action": {
     "default_title": "SCENE 열기"
   },
   "side_panel": {
-    "default_path": "panel.html"
+    "default_path": "src/panel/panel.html"
   }
 }

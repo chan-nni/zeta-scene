@@ -1,7 +1,7 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const site = require('../site.js');
+const site = require('../src/zeta/site.js');
 
 const room = 'https://zeta-ai.io/ko/rooms/fixture';
 const profile = 'https://zeta-ai.io/ko/plots/fixture/profile';

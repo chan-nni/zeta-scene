@@ -11,7 +11,7 @@ ROOM = "https://zeta-ai.io/ko/rooms/fixture-a"
 ROOM_B = "https://zeta-ai.io/ko/rooms/fixture-b"
 FRAME = "https://frame.pingpong.ai/v2/index.html"
 PROFILE = "https://zeta-ai.io/ko/plots/fixture/profile"
-PANEL = "https://fixture.invalid/panel.html"
+PANEL = "https://fixture.invalid/src/panel/panel.html"
 IMAGE = "https://image.zeta-ai.io/profile-image/fixture.png"
 COVER = "https://image.zeta-ai.io/plot-cover-image/fixture.png"
 GENERATED = "https://image.zeta-ai.io/profile-image-generation/fixture.png"
@@ -84,8 +84,8 @@ def paths(page):
         headers={"access-control-allow-origin": "*"}))
 
 def load_capture(frame):
-    frame.add_script_tag(path=ROOT / "site.js")
-    frame.add_script_tag(path=ROOT / "capture.js")
+    frame.add_script_tag(path=ROOT / "src/zeta/site.js")
+    frame.add_script_tag(path=ROOT / "src/zeta/capture.js")
 
 def caret_points(page, frame, selector, offsets):
     coordinates = frame.evaluate("""([selector, offsets]) => {
@@ -421,7 +421,15 @@ def panel_test(browser):
     page = browser.new_page(viewport={"width": 360, "height": 850}, accept_downloads=True)
     page.set_default_timeout(7000)
     paths(page)
-    for name in ("panel.html", "panel.css", "panel.js", "site.js", "connection.js", "engine.js", "selection.js"):
+    for name in (
+        "src/panel/panel.html",
+        "src/panel/panel.css",
+        "src/panel/panel.js",
+        "src/zeta/site.js",
+        "src/zeta/connection.js",
+        "src/core/engine.js",
+        "src/core/selection.js",
+    ):
         def fulfill(route, request, file=name):
             mime = "text/html" if file.endswith(".html") else "text/css" if file.endswith(".css") else "text/javascript"
             route.fulfill(body=(ROOT / file).read_bytes(), content_type=mime)
@@ -1067,7 +1075,7 @@ def panel_test(browser):
     expect(page.locator("#screenAccess")).to_contain_text("SCENE으로 화면 영역 선택")
     # Run the actual service worker menu handler with mocked extension APIs.
     page.evaluate("window.importScripts = () => {}")
-    page.add_script_tag(path=ROOT / "background.js")
+    page.add_script_tag(path=ROOT / "src/background/background.js")
     page.evaluate("""() => fixtureContextMenuClick({menuItemId:'scene-screen-crop'},
       {id:91,url:'https://example.test/'})""")
     assert not page.evaluate("fixtureOpenPanels.length")

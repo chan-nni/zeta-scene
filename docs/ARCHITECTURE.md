@@ -2,13 +2,13 @@
 
 | 파일 | 책임 |
 |---|---|
-| `site.js` | 제타 탭과 채팅 프레임 구분, 공개 작품 및 이미지 URL 검증 |
-| `capture.js` | 렌더링된 메시지·인물 사진 읽기, 직접 선택, 프로필 확인, 스크롤 관찰 |
-| `connection.js` | Chrome API로 대상 프레임 연결, 사용자가 열고 있는 방과 응답 출처 확인 |
-| `selection.js` | 클릭·드래그·목록 선택이 공유하는 원문 범위 병합과 정렬 |
-| `panel.js` | 방별 후보, 편집 중인 카드와 보관함, 이미지 로드, 사용자 흐름 |
-| `engine.js` | 한글 줄바꿈, 카드 배치, Canvas 미리보기와 PNG |
-| `background.js` | 사이드 패널 진입과 제타 우클릭 메뉴 |
+| `src/background/background.js` | 사이드 패널 진입과 제타 우클릭 메뉴 |
+| `src/panel/panel.html`, `panel.css`, `panel.js` | 사이드 패널 화면과 편집, 방별 후보, 보관함 관리 |
+| `src/zeta/site.js` | 제타 탭과 채팅 프레임 구분, 공개 작품 및 이미지 URL 검증 |
+| `src/zeta/capture.js` | 렌더링된 메시지·인물 사진 읽기, 직접 선택, 프로필 확인, 스크롤 관찰 |
+| `src/zeta/connection.js` | Chrome API로 대상 프레임 연결, 사용자가 열고 있는 방과 응답 출처 확인 |
+| `src/core/selection.js` | 클릭·드래그·목록 선택이 공유하는 원문 범위 병합과 정렬 |
+| `src/core/engine.js` | 한글 줄바꿈, 카드 배치, Canvas 미리보기와 PNG |
 
 1. 사용자가 허용한 채팅 프레임에서 렌더링된 메시지의 순서와 범위를 수집합니다.
 2. 문장 목록, 클릭, 드래그가 같은 원문 범위 데이터를 전달합니다. `selection.js`에서 범위를 합치고 텍스트 순서를 결정합니다.

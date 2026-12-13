@@ -18,7 +18,7 @@ const SceneConnection = (() => {
     const destination = { tabId, ...target };
     await chrome.scripting.executeScript({
       target: destination,
-      files: ['site.js', 'capture.js'],
+      files: ['src/zeta/site.js', 'src/zeta/capture.js'],
     });
     const [execution] = await chrome.scripting.executeScript({
       target: destination,

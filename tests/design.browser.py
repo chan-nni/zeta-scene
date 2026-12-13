@@ -18,7 +18,7 @@ with sync_playwright() as p:
           figure { margin: 0; } figcaption { padding: 5px; }
           canvas { display: block; width: 100%; height: auto; max-height: 470px; object-fit: contain; }
         </style><main></main>""")
-        page.add_script_tag(path=ROOT / "engine.js")
+        page.add_script_tag(path=ROOT / "src/core/engine.js")
         stats = page.evaluate("""() => {
           const source = document.createElement('canvas');
           source.width = 600; source.height = 720;

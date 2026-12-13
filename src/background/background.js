@@ -1,6 +1,6 @@
 'use strict';
 
-importScripts('site.js');
+importScripts('../zeta/site.js');
 
 function configurePanel() {
   chrome.sidePanel
